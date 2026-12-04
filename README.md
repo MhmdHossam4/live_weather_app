@@ -1,17 +1,26 @@
-# live_weather_app
+# Live Weather App (Riverpod + Dio)
 
-A new Flutter project.
+A Flutter application that fetches real-time weather data from the [Open-Meteo API](https://open-meteo.com/) using **Riverpod** for reactive state management and **Dio** for HTTP networking.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Live Weather Fetching**: Retrieves current temperature (`°C`) and wind speed (`km/h`) via Open-Meteo's free forecast endpoint.
+- **Dynamic City Selection**: Switch between **Cairo**, **Amman**, **Riyadh**, **Dubai**, and **London** using a reactive `NotifierProvider`.
+- **Automatic State Updates**: `weatherProvider` watches `selectedCityProvider`, automatically reloading weather data whenever the selected city changes without `setState` or `FutureBuilder`.
+- **Manual Refresh & Error Recovery**: Includes an AppBar refresh button (`ref.invalidate(weatherProvider)`) and an offline/error view with a **Try again** button.
+- **Dynamic Weather Icons**: Displays temperature-based icons for hot, mild, and cold conditions.
 
-A few resources to get you started if this is your first Flutter project:
+## Project Structure
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+lib/
+├── main.dart
+├── models/
+│   ├── city.dart
+│   └── weather.dart
+├── providers/
+│   └── weather_providers.dart
+├── repo/
+│   └── weather_repo.dart
+└── screens/
+    └── weather_screen.dart
